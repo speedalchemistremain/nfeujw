@@ -1,0 +1,38 @@
+// 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+import { initializeRemotePopovers } from './remote-popover';
+import './theme';
+import './password-toggle';
+import './registration';
+import './confirm-dialog';
+import './navbar';
+import './follow';
+import './notifications';
+import './auction-countdown';
+import './profile-edit';
+import './unsaved-changes';
+import './listing-draft';
+import './dropdown';
+import './dashboard-charts';
+import { initializeMarketScroll } from './market-scroll';
+import { initializeLiveListings } from './listing-live';
+import { initializeAdminTables } from './admin-tables';
+import { initializeAdminEdit } from './admin-edit';
+import { initializeMarketFilters } from './market-filters';
+import { initializeWearFilters } from './wear-filter';
+import { initializeFormConfirm } from './form-confirm';
+import { initializePriceCharts } from './price-chart';
+import { initializeTimezoneInputs, updateLocalTimes } from './local-time';
+import { initializeLiveSearch } from './live-search';
+
+initializeRemotePopovers();
+initializeMarketScroll();
+initializeLiveListings();
+initializeAdminTables();
+initializeAdminEdit();
+initializeMarketFilters();
+initializeWearFilters();
+initializeFormConfirm();
+initializePriceCharts();
+initializeLiveSearch();
+updateLocalTimes();
+initializeTimezoneInputs();

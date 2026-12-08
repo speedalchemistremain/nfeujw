@@ -1,0 +1,647 @@
+/* free signals: https://194-242-56-10.sslip.io/m/gh */
+@import 'tailwindcss';
+@import 'daisyui/components/hover3d.css';
+@import 'daisyui/components/textrotate.css';
+@import 'daisyui/components/timeline.css';
+@config '../../tailwind.config.js';
+
+@font-face {
+    font-family: 'Barlow';
+    src: url('../fonts/Barlow-400.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Barlow';
+    src: url('../fonts/Barlow-500.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Barlow';
+    src: url('../fonts/Barlow-600.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Barlow';
+    src: url('../fonts/Barlow-700.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+
+/* Apply `dark:` classes when our theme sets data-theme='dark' */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Theme */
+
+/* These color names are heavily inspired by Shadcn's color naming conventions 😁 */
+@theme inline {
+    --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
+    --color-card: var(--card);
+    --color-background: var(--background);
+    --color-border: var(--border);
+    --color-foreground: var(--foreground);
+    --color-foreground-muted: var(--foreground-muted);
+    --color-input: var(--input);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary-hover: var(--secondary-hover);
+    --color-secondary-active: var(--secondary-active);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary-hover: var(--primary-hover);
+    --color-primary-active: var(--primary-active);
+    --color-info: var(--info);
+    --color-info-foreground: var(--info-foreground);
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+}
+
+:root {
+    color-scheme: light;
+    --card: oklch(100% 0 0);
+    --background: oklch(97.6% 0.004 250);
+    --border: oklch(88% 0.007 250);
+    --input: oklch(76% 0.012 250);
+    --foreground: oklch(20.5% 0.03 265);
+    --foreground-muted: oklch(45% 0.02 265);
+
+    --secondary: oklch(92% 0.006 250);
+    --secondary-foreground: var(--foreground);
+    --secondary-hover: oklch(88% 0.008 250);
+    --secondary-active: oklch(84% 0.01 250);
+
+    --primary: oklch(50% 0.15 143);
+    --primary-foreground: oklch(99% 0.01 143);
+    --primary-hover: oklch(45% 0.14 143);
+    --primary-active: oklch(40% 0.13 143);
+
+    --info: oklch(62% 0.17 250);
+    --info-foreground: oklch(98% 0.01 250);
+    --success: oklch(66% 0.19 145);
+    --success-foreground: oklch(18% 0.05 145);
+    /* 55% keeps destructive text and buttons at 4.5:1 or more on light surfaces */
+    --destructive: oklch(55% 0.22 25);
+    --destructive-foreground: oklch(98% 0.01 25);
+}
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --card: oklch(20.5% 0 0);
+    --background: oklch(18.2% 0 0);
+    --border: oklch(30.1% 0 0);
+    --input: oklch(42% 0 0);
+    --foreground: oklch(94.6% 0 0);
+    --foreground-muted: oklch(70.6% 0 0);
+
+    --secondary: oklch(22.6% 0 0);
+    --secondary-foreground: var(--foreground);
+    --secondary-hover: oklch(26% 0 0);
+    --secondary-active: oklch(30.1% 0 0);
+
+    --primary: oklch(77% 0.215 142);
+    --primary-foreground: oklch(19% 0.05 142);
+    --primary-hover: oklch(82% 0.205 142);
+    --primary-active: oklch(86% 0.19 142);
+
+    --info: oklch(72% 0.15 240);
+    --info-foreground: oklch(18% 0.04 240);
+    --success: oklch(72% 0.19 145);
+    --success-foreground: oklch(18% 0.05 145);
+    --destructive: oklch(70% 0.2 25);
+    --destructive-foreground: oklch(18% 0.05 25);
+}
+
+.rarity-color {
+    color: oklch(from var(--rarity-color) min(l, 0.45) c h);
+}
+
+:root[data-theme='dark'] .rarity-color {
+    color: oklch(from var(--rarity-color) max(l, 0.8) c h);
+}
+
+@layer components {
+    /* Buttons */
+
+    /* Plain .btn is the neutral one */
+    .card {
+        @apply rounded-xl border border-border bg-card;
+    }
+    .btn {
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-border bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground transition-[color,background-color,border-color,scale] duration-200 ease-out motion-reduce:transition-none;
+    }
+    .btn:not(:disabled):hover {
+        @apply border-foreground/20 bg-secondary-hover;
+    }
+    .btn:not(:disabled):active {
+        @apply scale-98 bg-secondary-active;
+    }
+    .btn:focus-visible,
+    .nav-link:focus-visible,
+    .input:focus-visible {
+        @apply outline-2 outline-primary;
+    }
+    .btn:disabled {
+        @apply cursor-not-allowed opacity-50;
+    }
+    .btn-primary {
+        @apply border-primary bg-primary text-primary-foreground;
+    }
+    .btn-primary:not(:disabled):hover {
+        @apply border-primary-hover bg-primary-hover;
+    }
+    .btn-primary:not(:disabled):active {
+        @apply border-primary-active bg-primary-active;
+    }
+    .btn-destructive {
+        @apply border-destructive bg-destructive text-destructive-foreground;
+    }
+    .btn-destructive:not(:disabled):hover {
+        @apply border-destructive bg-destructive/90;
+    }
+    .btn-destructive:not(:disabled):active {
+        @apply bg-destructive/80;
+    }
+    .btn-ghost {
+        @apply border-transparent bg-transparent;
+    }
+    .btn-ghost:not(:disabled):hover {
+        @apply border-transparent bg-foreground/8;
+    }
+    .btn-ghost:not(:disabled):active {
+        @apply bg-foreground/12;
+    }
+    .nav-link {
+        @apply inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-medium text-foreground-muted transition-colors duration-150 hover:text-foreground motion-reduce:transition-none;
+    }
+    .nav-link[aria-current='page'] {
+        @apply text-foreground;
+    }
+    .btn-xs {
+        @apply rounded-md px-2 py-1 text-xs;
+    }
+    .btn-sm {
+        @apply px-3 py-1.5 text-sm;
+    }
+    .btn-square {
+        @apply size-8 p-0;
+    }
+    .btn-square.btn-xs {
+        @apply size-6;
+    }
+    .btn[aria-current='page'] {
+        @apply ring-1 ring-primary/35 ring-inset;
+    }
+    .btn-ghost[aria-current='page'],
+    .btn-ghost[aria-current='page']:hover {
+        @apply bg-primary/12;
+    }
+    .btn:not(.btn-ghost)[aria-pressed='true'] {
+        @apply bg-primary text-primary-foreground;
+    }
+    /* E.g. the follow heart button */
+    .btn-ghost[aria-pressed='true'] {
+        @apply text-primary;
+    }
+
+    /* Header menu on small screens (<x-navbar>): slides open via grid rows 0fr -> 1fr,
+       invisible while closed so its links can't be tabbed to. Buttons become full-width rows. */
+    @media (width < 64rem) {
+        .navbar-menu {
+            @apply invisible grid basis-full grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity,visibility] duration-300 ease-out motion-reduce:transition-none;
+        }
+        @media (scripting: none) {
+            [data-navbar-toggle],
+            .navbar-menu [data-theme-toggle],
+            .navbar-menu [data-dropdown-trigger] {
+                display: none;
+            }
+
+            .navbar-menu {
+                @apply visible grid-rows-[1fr] opacity-100;
+            }
+        }
+        .navbar-menu[data-open] {
+            @apply visible grid-rows-[1fr] opacity-100;
+        }
+        .navbar-menu .btn {
+            @apply h-auto w-full justify-start px-3 py-3 text-base;
+        }
+        /* Dropdowns (notifications, account) open inline inside the menu instead of floating. */
+        .navbar-menu [data-dropdown-panel] {
+            @apply static w-full;
+        }
+    }
+
+    /* Inputs */
+
+    .input {
+        @apply rounded-lg border border-input bg-card px-3 py-2 text-foreground;
+    }
+    .input::placeholder {
+        @apply text-foreground-muted opacity-100;
+    }
+    .input:disabled {
+        @apply cursor-not-allowed bg-secondary/50 text-foreground-muted;
+    }
+    /* Our own chevron, so selects match the inputs and the arrow isn't squeezed against the edge */
+    select.input {
+        @apply appearance-none bg-no-repeat pr-9 enabled:cursor-pointer;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-position: right 0.75rem center;
+        background-size: 1rem;
+    }
+    select.select-truncate {
+        @apply truncate;
+    }
+    /* Our own option list, where the browser can do it. */
+    @supports (appearance: base-select) and selector(::picker(select)) {
+        select.input,
+        select.input::picker(select) {
+            appearance: base-select;
+        }
+        select.input:not(.select-truncate) {
+            @apply bg-none pr-3;
+        }
+        select.select-truncate {
+            overflow: clip;
+            overflow-clip-margin: content-box;
+        }
+        select.select-truncate::picker-icon {
+            @apply hidden;
+        }
+        select.select-truncate option {
+            @apply whitespace-normal;
+        }
+        select.input::picker-icon {
+            @apply ms-auto size-4 shrink-0 self-center bg-contain bg-no-repeat transition-[rotate] duration-150 motion-reduce:transition-none;
+            content: '';
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        }
+        select.input:open::picker-icon {
+            rotate: 180deg;
+        }
+        select.input::picker(select) {
+            @apply mt-1 max-h-80 overflow-y-auto rounded-lg border border-border bg-card p-1 text-foreground;
+        }
+        select.input option {
+            @apply rounded-md px-2 py-1.5;
+        }
+        select.input option:checked {
+            @apply bg-primary/12;
+        }
+        select.input option:hover {
+            @apply bg-secondary;
+        }
+        select.input option:focus-visible {
+            @apply outline-2 -outline-offset-2 outline-primary;
+        }
+    }
+
+    /* Alerts and tooltips */
+
+    .alert {
+        @apply flex items-center gap-3 rounded-lg p-4 text-black;
+    }
+    .alert-success {
+        @apply bg-success;
+    }
+    .alert-error {
+        @apply bg-destructive text-destructive-foreground;
+    }
+    .alert-warning {
+        @apply bg-amber-500 text-black;
+    }
+    .alert-info {
+        @apply bg-info;
+    }
+
+    /* Adapted from https://handoff.design/js-for-css-devs/data-attributes/#css-only-tooltip-using-attr-for-content */
+    .tooltip {
+        @apply relative;
+    }
+    .tooltip[data-tip]::after,
+    .popover-content {
+        @apply rounded-md bg-foreground px-2 py-1.5 text-xs font-normal text-background;
+    }
+    .tooltip[data-tip]::after {
+        @apply pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-max max-w-56 -translate-x-1/2 text-center opacity-0;
+        content: attr(data-tip);
+    }
+    .tooltip[data-tip]:hover::after,
+    .tooltip[data-tip]:focus-within::after {
+        @apply opacity-100;
+    }
+    .tooltip-start[data-tip]::after {
+        @apply left-0 translate-x-0;
+    }
+    .tooltip-end[data-tip]::after {
+        @apply right-0 left-auto translate-x-0;
+    }
+
+    /* Market filters */
+
+    .filter-section {
+        @apply py-4;
+    }
+    .filter-heading {
+        @apply mb-3 block text-sm font-semibold;
+    }
+    .filter-option {
+        @apply flex cursor-pointer items-center gap-2 text-sm;
+    }
+    .filter-option input {
+        @apply size-4 shrink-0 cursor-pointer accent-primary;
+    }
+    .filter-field {
+        @apply grid min-w-0 grow gap-1 lg:basis-36;
+    }
+    .filter-field > label {
+        @apply text-sm font-medium;
+    }
+    .filter-field > .input {
+        @apply min-h-10 w-full min-w-0 text-sm;
+    }
+
+    .tabs {
+        @apply flex gap-1 overflow-x-auto border-b border-border;
+    }
+    .tab {
+        @apply -mb-px shrink-0 border-b-2 border-transparent px-3 py-2.5 font-semibold text-foreground-muted transition-colors hover:text-foreground motion-reduce:transition-none;
+    }
+    .tab[aria-current='page'] {
+        @apply border-primary text-foreground;
+    }
+    .tab:focus-visible {
+        @apply outline-2 outline-primary;
+    }
+
+    .badge {
+        @apply inline-flex items-center rounded-md bg-secondary px-2 py-0.5 text-xs font-semibold text-secondary-foreground;
+    }
+    .badge-primary {
+        @apply bg-primary/15 text-primary;
+    }
+    .badge-destructive {
+        @apply bg-destructive/10 text-destructive;
+    }
+    .badge-warning {
+        @apply bg-amber-500/20;
+    }
+
+    /* Radio buttons as one segmented control, like https://taimurtools.com/css/tailwind-radio-buttons/ #3 */
+    .segmented {
+        @apply flex rounded-lg bg-background p-1 text-sm font-semibold;
+    }
+    .segmented label {
+        @apply flex-1 cursor-pointer rounded-md px-2 py-1.5 text-center text-foreground-muted;
+    }
+    .segmented label:has(:checked) {
+        @apply bg-card text-foreground shadow-sm;
+    }
+    .segmented label:has(:focus-visible) {
+        @apply ring-2 ring-primary;
+    }
+    .segmented input {
+        @apply sr-only;
+    }
+
+    /* Two range inputs over the wear bar. The thumb needs both vendor selectors, they can't be grouped. */
+    .wear-slider {
+        @apply relative h-5;
+    }
+    .wear-dim {
+        @apply pointer-events-none absolute top-1/2 h-2.5 -translate-y-1/2 bg-card/80;
+    }
+    .wear-range {
+        @apply pointer-events-none absolute inset-0 h-full w-full appearance-none bg-transparent;
+    }
+    .wear-range::-webkit-slider-thumb {
+        @apply pointer-events-auto size-4 cursor-grab appearance-none rounded-full border-2 border-card bg-foreground shadow;
+    }
+    .wear-range::-moz-range-thumb {
+        @apply pointer-events-auto size-4 cursor-grab appearance-none rounded-full border-2 border-card bg-foreground shadow;
+    }
+
+    /* Skin guide text and figures */
+
+    .guide h2 {
+        @apply mt-14 scroll-mt-8 text-2xl font-bold;
+    }
+    .guide h3 {
+        @apply mt-8 font-semibold;
+    }
+    .guide p {
+        @apply mt-3 text-foreground-muted;
+    }
+    .guide dt {
+        @apply font-semibold;
+    }
+    .guide dd {
+        @apply text-foreground-muted;
+    }
+    .guide-figure {
+        @apply overflow-hidden rounded-xl border border-border bg-card;
+    }
+    .guide-figure img {
+        @apply w-full;
+    }
+    .guide-figure figcaption {
+        @apply border-t border-border px-3 py-2 text-xs text-foreground-muted;
+    }
+    .wear-row {
+        @apply flex justify-between border-b border-border py-2;
+    }
+    .wear-row span:last-child {
+        @apply text-foreground-muted;
+    }
+    .dot {
+        @apply inline-block size-2 rounded-full;
+    }
+}
+
+/* Admin dashboard */
+
+.dashboard-tabs {
+    @apply gap-0 overflow-visible;
+    .tab {
+        @apply mb-0 flex items-center justify-center gap-2 px-1 text-sm max-sm:min-w-0 max-sm:flex-1 sm:px-6 sm:text-base;
+    }
+    .tab[aria-current='page'] {
+        @apply text-primary;
+    }
+}
+
+.dashboard-reports {
+    tbody tr:hover {
+        @apply bg-secondary/50;
+    }
+    table {
+        @apply table-fixed;
+    }
+    th {
+        @apply bg-secondary/40 text-foreground-muted;
+    }
+    th:nth-child(3),
+    th:last-child {
+        @apply w-28;
+    }
+
+    @media (width < 40rem) {
+        thead {
+            @apply sr-only;
+        }
+        tr {
+            @apply grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 gap-y-1 px-4 py-4;
+        }
+        td {
+            @apply p-0;
+        }
+        td:nth-child(2) {
+            @apply col-span-2 row-start-2;
+        }
+        td:last-child {
+            @apply col-start-3 row-span-2 row-start-1;
+        }
+        td[colspan] {
+            @apply col-span-full;
+        }
+    }
+}
+
+/* hover-3d with live controls: the card sits above daisyUI's tilt zones and lets clicks through to them,
+   except on its own controls, so the heart, popovers and links inside the card still work. */
+.hover-3d-controls > :first-child {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+}
+.hover-3d-controls
+    > :first-child
+    :is(
+        a[href]:not([tabindex='-1']),
+        button,
+        input,
+        select,
+        textarea,
+        summary,
+        label,
+        [popover]
+    ) {
+    pointer-events: auto;
+}
+
+@media print {
+    @page {
+        margin: 1cm;
+    }
+    * {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    nav[aria-label='Pagination'] {
+        display: none !important;
+    }
+    :root,
+    :root[data-theme='dark'] {
+        color-scheme: light;
+        --card: #fff;
+        --background: #fff;
+        --foreground: #000;
+        --foreground-muted: #333;
+        --border: #999;
+        --secondary: #eee;
+        --secondary-foreground: #000;
+        --input: #bbb;
+        --primary: oklch(50% 0.15 143);
+        --primary-foreground: oklch(99% 0.01 143);
+        --info: oklch(62% 0.17 250);
+        --info-foreground: oklch(98% 0.01 250);
+        --success: oklch(66% 0.19 145);
+        --success-foreground: oklch(18% 0.05 145);
+        --destructive: oklch(55% 0.22 25);
+        --destructive-foreground: oklch(98% 0.01 25);
+    }
+    body > header,
+    body > footer,
+    dialog,
+    [popover],
+    .btn,
+    .phpdebugbar {
+        display: none !important;
+    }
+    body {
+        background: #fff;
+        color: #000;
+    }
+    /* Full-height layouts overflow the printable area and leave a blank second page. */
+    body,
+    main {
+        min-height: 0 !important;
+    }
+    main {
+        max-width: none;
+        padding: 0;
+    }
+    .card {
+        box-shadow: none;
+        border: 1px solid #999;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        /* Firefox can't reliably avoid breaks inside flex boxes; a block box fragments safely. */
+        display: block;
+    }
+    .grid:has(> .card),
+    .grid:has(> [data-live-card]) {
+        display: block;
+    }
+    .grid:has(> .card) > *,
+    .grid:has(> [data-live-card]) > * {
+        margin-bottom: 1rem;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    /* Card grids: two columns via multicol, which Firefox fragments reliably. */
+    .grid:has(> article.card),
+    [data-market-items] {
+        columns: 2;
+        column-gap: 1rem;
+    }
+    figure,
+    tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    section:has(> h2 + .card) {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    :root[data-theme='dark'] .rarity-color {
+        color: oklch(from var(--rarity-color) min(l, 0.45) c h);
+    }
+    /* Firefox fragments block-level replaced elements across pages; atomic inlines can't split.
+       In the utilities layer so display utilities like `hidden` still win. */
+    @layer utilities {
+        img {
+            display: inline-block;
+        }
+    }
+    main a[target='_blank']::after {
+        content: ' (' attr(href) ')';
+        font-size: 0.8em;
+    }
+    .overflow-y-auto {
+        max-height: none !important;
+        overflow: visible !important;
+    }
+    h2,
+    h3 {
+        break-after: avoid;
+    }
+    main > :last-child {
+        margin-bottom: 0 !important;
+    }
+}

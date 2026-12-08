@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Enums\ListingKind;
+use App\Models\Listing;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\View\View;
+
+class BidHistoryController extends Controller
+{
+    public function __invoke(Listing $listing): View
+    {
+        Gate::authorize('view', $listing);
+        abort_if($listing->kind !== ListingKind::Auction, 404);
+
+        $bids = $listing->bids()
+            ->with('bidder')
+            ->orderByDesc('amount')
+            ->simplePaginate(10);
+
+        abort_if($bids->currentPage() > 1 && $bids->isEmpty(), 404);
+
+        return view('partials.bid-history', compact('bids'));
+    }
+}
